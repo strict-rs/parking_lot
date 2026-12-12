@@ -1,6 +1,7 @@
 [package]
 name = "parking_lot"
-version = "0.13.0"
+version = "0.13.1"
+publish = ["strict"]
 authors = ["Amanieu d'Antras <amanieu@gmail.com>"]
 description = "More compact and efficient implementations of the standard synchronization primitives."
 license = "MIT OR Apache-2.0"
@@ -19,8 +20,8 @@ rustdoc-args = ["--generate-link-to-definition"]
 features = ["arc_lock", "serde", "deadlock_detection"]
 
 [dependencies]
-parking_lot_core = { path = "core", version = "0.10.0" }
-lock_api = { path = "lock_api", version = "0.5.0" }
+parking_lot_core = { path = "core", version = "0.10.1", registry = "strict" }
+lock_api = { path = "lock_api", version = "0.5.1", registry = "strict" }
 
 [dev-dependencies]
 rand = "0.10.2"

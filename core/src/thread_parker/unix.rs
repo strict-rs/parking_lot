@@ -88,11 +88,10 @@ impl super::ThreadParkerT for ThreadParker {
 
             let remaining = timeout - now;
             if let Some(ts) = timeout_to_timespec(remaining) {
-                let pthread_cond_timedwait =
-                    cfg_select! {
-                        target_vendor = "apple" => libc::pthread_cond_timedwait_relative_np,
-                        _ => libc::pthread_cond_timedwait,
-                    };
+                let pthread_cond_timedwait = cfg_select! {
+                    target_vendor = "apple" => libc::pthread_cond_timedwait_relative_np,
+                    _ => libc::pthread_cond_timedwait,
+                };
                 let r =
                     unsafe { pthread_cond_timedwait(self.condvar.get(), self.mutex.get(), &ts) };
                 if ts.tv_sec < 0 {
