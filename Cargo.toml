@@ -1,16 +1,17 @@
 [package]
 name = "parking_lot"
-version = "0.13.2"
-publish = ["strict"]
+version = "0.13.4"
+include = ["/src/**", "/tests/**", "/README.md", "/CHANGELOG.md", "/LICENSE-*"]
+publish.workspace = true
 authors = ["Amanieu d'Antras <amanieu@gmail.com>"]
 description = "More compact and efficient implementations of the standard synchronization primitives."
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/Amanieu/parking_lot"
+repository.workspace = true
 readme = "README.md"
 keywords = ["mutex", "condvar", "rwlock", "once", "thread"]
 categories = ["concurrency"]
 edition = "2024"
-rust-version = "1.95"
+rust-version.workspace = true
 
 [package.metadata.docs.rs]
 features = ["arc_lock", "serde", "deadlock_detection"]
@@ -20,14 +21,14 @@ rustdoc-args = ["--generate-link-to-definition"]
 features = ["arc_lock", "serde", "deadlock_detection"]
 
 [dependencies]
-parking_lot_core = { path = "core", version = "0.10.2", registry = "strict" }
-lock_api = { path = "lock_api", version = "0.5.2", registry = "strict" }
+parking_lot_core.workspace = true
+lock_api.workspace = true
 
 [dev-dependencies]
-rand = "0.10.2"
+rand = "0.10.5"
 
 # Used when testing out serde support.
-postcard = { version = "1.1.3", default-features = false, features = ["use-std"] }
+postcard = { version = "1.2.0", default-features = false, features = ["use-std"] }
 
 [features]
 default = []
@@ -39,4 +40,21 @@ serde = ["lock_api/serde"]
 send_guard = []
 
 [workspace]
+members = ["core", "lock_api"]
 exclude = ["benchmark"]
+resolver = "3"
+
+[workspace.package]
+publish = ["cargo-upgrade"]
+repository = "https://github.com/strict-rs/parking_lot"
+rust-version = "1.100"
+
+[workspace.dependencies]
+lock_api = { path = "lock_api", version = "0.5.3", registry = "cargo-upgrade" }
+parking_lot_core = { path = "core", version = "0.10.3", registry = "cargo-upgrade" }
+
+[patch.crates-io]
+proc-macro2 = { version = "1.0.113", registry = "cargo-upgrade" }
+quote = { version = "1.0.50", registry = "cargo-upgrade" }
+syn = { version = "3.0.14", registry = "cargo-upgrade" }
+thiserror = { version = "2.1.3", registry = "cargo-upgrade" }

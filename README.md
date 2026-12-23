@@ -115,7 +115,7 @@ changes to the core API do not cause breaking changes for users of `parking_lot`
 
 ## Minimum Rust version
 
-The current minimum required Rust version is 1.95, but this may change at any time.
+This workspace and its benchmarks require Rust `1.100` or newer.
 
 ## License
 

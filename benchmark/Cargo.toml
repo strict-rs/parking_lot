@@ -4,10 +4,14 @@ version = "0.0.0"
 publish = false
 authors = ["Amanieu d'Antras <amanieu@gmail.com>"]
 edition = "2024"
-rust-version = "1.95"
+rust-version = "1.100"
+
+[workspace]
+resolver = "3"
 
 [dependencies]
 parking_lot = { path = ".." }
+# The comparison uses parking_lot ^0.12 internally until seqlock accepts the local 0.13 line.
 seqlock = "0.2.0"
 libc = "0.2.189"
 
@@ -17,3 +21,11 @@ deadlock_detection = ["parking_lot/deadlock_detection"]
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61.2", features = ["Win32_System_Threading"] }
+
+[patch.crates-io]
+lock_api = { path = "../lock_api" }
+parking_lot = { path = ".." }
+parking_lot_core = { path = "../core" }
+proc-macro2 = { version = "1.0.113", registry = "cargo-upgrade" }
+quote = { version = "1.0.50", registry = "cargo-upgrade" }
+syn = { version = "3.0.14", registry = "cargo-upgrade" }
