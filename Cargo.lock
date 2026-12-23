@@ -154,7 +154,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "lock_api"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "owning_ref",
  "scopeguard",
@@ -197,7 +197,7 @@ dependencies = [
 
 [[package]]
 name = "parking_lot"
-version = "0.13.1"
+version = "0.13.2"
 dependencies = [
  "lock_api",
  "parking_lot_core",
@@ -207,7 +207,7 @@ dependencies = [
 
 [[package]]
 name = "parking_lot_core"
-version = "0.10.1"
+version = "0.10.2"
 dependencies = [
  "backtrace",
  "libc",

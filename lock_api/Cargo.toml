@@ -1,6 +1,7 @@
 [package]
 name = "lock_api"
-version = "0.5.1"
+readme = "README.md"
+version = "0.5.2"
 publish = ["strict"]
 authors = ["Amanieu d'Antras <amanieu@gmail.com>"]
 description = "Wrappers to create fully-featured Mutex and RwLock types. Compatible with no_std."
